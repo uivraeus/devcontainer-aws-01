@@ -43,6 +43,7 @@
 	"mounts": [
 		"source=aws-workspaces-claude-home,target=/home/vscode/.claude,type=volume", // Retain claude data accross container rebuilds
 		"source=aws-workspaces-aws-home,target=/home/vscode/.aws,type=volume", // Retain AWS CLI config/sso/credentials cache across container rebuilds
+		"source=${localWorkspaceFolder}/.devcontainer/daemon.json,target=/etc/docker/daemon.json,type=bind,readonly", // Local dind config override
 	],
 	"containerEnv": {
 		"CLAUDE_CONFIG_DIR": "/home/vscode/.claude", // Make ~/.claude.json end up in persistent ~/.claude/ mount
